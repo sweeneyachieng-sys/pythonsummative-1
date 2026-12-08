@@ -1,7 +1,15 @@
 def count_specific_word(str, str2):
     words= str.split()
-    return words.count(str2)
-print(count_specific_word("i drive a lc 200 and m8", "m8"))
+    count = 0
+    i = 0
+    while i < len (words):
+      if words[i]==str2:
+          count += 1
+      i += 1 
+    return count
+print(count_specific_word("This is a test.This is only a test.","test"))
+print(count_specific_word("apple apple banana banana banana","banana"))
+print(count_specific_word("","test"))
 
 
 def identify_most_common_word(str):
@@ -43,4 +51,6 @@ def count_sentences(str):
         return 0
     count = sum(1 for ch in str if ch in ".!?")
     return count if count > 0 else 1
+print(count_sentences("This is a test. This is only a test."))     
+print(count_sentences("Hello world. How are you? I'm fine , thanks."))     
 print(count_sentences(""))     
