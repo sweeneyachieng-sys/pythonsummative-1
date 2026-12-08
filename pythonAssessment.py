@@ -25,7 +25,12 @@ def calculate_average_word_length(str):
     if not str:
         return 0.0
     words = str.split()
-    clean_words = [''.join(ch for ch in word if ch.isalnum())for word in words]
+    clean_words = []
+    i=0
+    while i < len(words):
+        word = words[i].strip(".,!?;:\"'()[]{}")
+        clean_words.append(word)
+        i += 1
     clean_words = [w for w in clean_words if w]
 
     if not clean_words:
