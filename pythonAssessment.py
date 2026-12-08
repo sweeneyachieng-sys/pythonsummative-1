@@ -28,16 +28,26 @@ def calculate_average_word_length(str):
     clean_words = []
     i=0
     while i < len(words):
-        word = words[i].strip(".,!?;:\"'()[]{}")
-        clean_words.append(word)
-        i += 1
-    clean_words = [w for w in clean_words if w]
+        clean =""
+        j = 0
+        while j < len(words[i]):
+            if words[i][j].isalnum():
+                clean += words[i][j]
+            j += 1
 
+        if clean:
+            clean_words.append(clean)
+        i += 1 
     if not clean_words:
         return 0.0
 
-    return sum(len(w) for w in clean_words)/len(clean_words)
-
+    total = 0
+    k = 0
+    while k < len(clean_words):
+        total += len(clean_words[k])
+        k += 1  
+    return total / len(clean_words)        
+    
 print(calculate_average_word_length(""))
 
 def count_paragraphs(str):
