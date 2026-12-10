@@ -8,7 +8,8 @@ def _extract_words(text):
 def count_specific_word(text, search_word):
     if not search_word:
         return 0
-    return text.count(search_word)
+    pattern = rf"\b{re.escape(search_word)}\b"
+    return len(re.findall(pattern, text, flags=re.IGNORECASE))
 
 
 def identify_most_common_word(text):
@@ -37,7 +38,7 @@ def calculate_average_word_length(text):
 
 def count_paragraphs(text):
     if not text or not text.strip():
-        return 0
+        return 1
 
     paragraphs = re.split(r"(?:\r?\n)[ \t]*(?:\r?\n)+", text.strip())
     return sum(1 for paragraph in paragraphs if paragraph.strip())
@@ -45,7 +46,7 @@ def count_paragraphs(text):
 
 def count_sentences(text):
     if not text or not text.strip():
-        return 0
+        return 1
 
     sentence_endings = re.findall(r"[.!?]+", text)
     return len(sentence_endings) if sentence_endings else 1
